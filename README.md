@@ -13,7 +13,7 @@ OrbitLab adalah aplikasi Android native untuk mendukung kegiatan belajar dan pra
  
 ## Unduh Aplikasi
  
-**[⬇️ Download APK OrbitLab (Google Drive)](https://drive.google.com/file/d/1rxMq6FB_wnT3LrHcPDGHoTt1UVs2dG2X/view?usp=drive_link)**
+**[⬇️ Download APK OrbitLab (Google Drive)](https://drive.google.com/file/d/1JSKZBTYQCt_o9D5J4xd2euggCJ0oqFAY/view?usp=drive_link)**
  
 Cara memasang:
 1. Unduh file APK dari tautan di atas.

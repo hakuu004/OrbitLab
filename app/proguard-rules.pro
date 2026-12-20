@@ -1,0 +1,1 @@
+-keepclassmembers class com.orbit.orbitlab.model.** { *; }

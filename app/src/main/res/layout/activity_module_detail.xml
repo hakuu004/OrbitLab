@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize" android:background="@color/navy"
+        app:navigationIconTint="@color/white" app:titleTextColor="@color/white" />
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="@color/navy"
+                android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvSummary" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+
+            <LinearLayout android:id="@+id/pinSection" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Urutan T568B (Pin 1–8)" android:textStyle="bold"
+                    android:textSize="16sp" />
+                <HorizontalScrollView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:scrollbars="none">
+                    <LinearLayout android:id="@+id/pinStrip" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:orientation="horizontal" />
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/progressSection" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Checklist Praktikum" android:textStyle="bold"
+                    android:textSize="16sp" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:max="100" />
+                <TextView android:id="@+id/tvProgress" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/tvEmptySteps" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="Materi ini masih dalam tahap penyusunan."
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSteps"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

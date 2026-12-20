@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isApproved() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().status == 'approved';
+    }
+    function isAdmin()    { return isApproved() && userDoc().role == 'admin'; }
+    function isPengurus() { return isApproved() && userDoc().role == 'pengurus'; }
+    function isStaff()    { return isApproved() && userDoc().role in ['pengurus', 'admin']; }
+
+    // ---- users ----
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isApproved());
+
+      // Registrasi: hanya status pending, peran anggota/pengurus (admin dibuat manual lewat Console)
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role in ['anggota', 'pengurus']
+        && request.resource.data.attendanceCount == 0
+        && request.resource.data.keys().hasOnly(
+             ['name', 'email', 'role', 'status', 'attendanceCount', 'createdAt']);
+
+      // User dapat mengupdate photoUrl sendiri, Admin validasi akun, Pengurus menaikkan attendanceCount.
+      allow update: if
+        (signedIn() && request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photoUrl']))
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'role']))
+        || (isPengurus() && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['attendanceCount'])
+            && request.resource.data.attendanceCount == resource.data.attendanceCount + 1);
+
+      allow delete: if false;
+    }
+
+    // ---- modules ----
+    match /modules/{moduleId} {
+      allow read: if isApproved();
+      allow write: if isStaff();
+    }
+
+    // ---- checklist praktikum per user ----
+    match /user_progress/{uid}/checklists/{moduleId} {
+      allow read, write: if isApproved() && request.auth.uid == uid;
+    }
+
+    // ---- absensi ----
+    match /attendance_sessions/{sessionId} {
+      allow read: if isApproved();
+      allow create: if isPengurus() && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if isPengurus();
+    }
+
+    // ---- chat ----
+    match /chats/{messageId} {
+      allow read: if isApproved();
+      allow create: if isApproved()
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.senderRole == userDoc().role
+        && request.resource.data.senderName == userDoc().name
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

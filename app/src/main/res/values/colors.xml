@@ -1,0 +1,10 @@
+<resources>
+    <color name="navy">#0F172A</color>
+    <color name="cyan">#0891B2</color>
+    <color name="cyan_container">#CFFAFE</color>
+    <color name="surface">#F8FAFC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="green">#16A34A</color>
+    <color name="yellow">#CA8A04</color>
+    <color name="red">#DC2626</color>
+</resources>

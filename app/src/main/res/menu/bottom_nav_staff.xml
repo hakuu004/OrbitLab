@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="Beranda" />
+    <item android:id="@+id/nav_elearning" android:icon="@drawable/ic_school" android:title="E-Learning" />
+    <item android:id="@+id/nav_attendance" android:icon="@drawable/ic_attendance" android:title="Absensi" />
+    <item android:id="@+id/nav_chat" android:icon="@drawable/ic_chat" android:title="Chat" />
+    <item android:id="@+id/nav_manage" android:icon="@drawable/ic_edit" android:title="Kelola" />
+</menu>
